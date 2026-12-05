@@ -139,6 +139,7 @@ You will need a "local" version of OpenEMR to make changes to the source code. T
     openemr-cmd up
     ```
     - `openemr-cmd up` starts the stack in detached mode (it runs `docker compose up -d` under the hood). The `cd` is required because docker compose reads `docker-compose.yml` from the current directory.
+    - On startup, the flex container installs PHP dependencies when its vendor volume is empty or when `composer.json` or `composer.lock` differs from the manifests used for the last successful install.
     - To watch the startup logs and see when OpenEMR is ready, in a separate terminal `cd` to the same directory and run:
       ```sh
       cd openemr/docker/development-easy
